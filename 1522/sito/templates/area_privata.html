@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    {% load static %}
+
+    <!-- <link rel="stylesheet" href="{% static 'css/home.css' %}"> -->
+    <link rel="stylesheet" href="{% static 'css/area_privata.css' %}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chevron_right" />
+</head>
+<body style="background-color: #f2eae0;" >
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="/">1522</a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="{% url 'il_1522' %}">Il 1522</a></li>
+            <li><a href="#">Gestore 1522</a></li>
+            <li><a href="#">Mappa servizi di aiuto</a></li>
+            <li class="operatore"><a href="#">UTENTE</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- <h1>AREA PRIVATA</h1> -->
+    <!-- <p>Ciao {{ request.user.username }}</p> -->
+
+    <div class="dashboard">
+
+        <form action="" method="POST" class="invio_ticket">
+            {% csrf_token %}
+            <select name="tipo_violenza" id="tipo_violenza">
+                {% for vals, label in tipi_violenza%}
+                    <option value="{{ vals }}" name="{{ vals }}"> {{ label }} </option>
+                {% endfor %}
+            </select>
+
+            <textarea name="descrizione" id="" placeholder="Descrizione..."></textarea>
+
+            <button class="invia" name="btn-azione" value="invia_ticket">INVIA TICKET</button>
+        </form>
+
+        <div class="split-view">
+
+            <div class="tickets">
+                <div class="header">
+                    <div>I TUOI TICKET</div>
+                </div>
+
+                <div class="inviati">
+
+                    {% for t in ticket %}
+
+                            <div class="ticket {{t.stato}}" onclick="window.location.href='?stato=visualizza&ticket_id={{t.id}}'">
+                                <div class="tipo">{{ t.tipo_violenza }} </div>
+                                <div class="data"> inviato il {{ t.data|date:"d/m/Y" }} alle {{t.orario}} </div>
+                                <div class="descrizione"> {{ t.descrizione }} </div>
+                            </div>
+
+                    {% endfor %} 
+                        
+                </div>
+
+            </div>
+            <div class="ticket-dettagliato">
+                {% if ticket_selezionato %}
+
+                    {%if form_risposta %}
+                            <div class = "risposta_operatore">
+                                Risposta dell'operatore:
+                            </div>
+                            <div class=" risposta ">
+                            <p>{{ risposta_operatore }} </p> 
+                        </div>
+                            <form action="" method="POST" class="form-risposta">
+                                {%csrf_token%}
+                                <textarea class="txta-risposta"  name="txta_risposta" id="" placeholder="Rispondi..."></textarea>
+                                <button class="invia" name="btn-azione" value="invia_risposta"> invia risposta </button>
+                            </form> 
+                    {%else%}
+
+                        <div class="header {{ticket_selezionato.stato}}">
+                            <div class="tipo"> {{ ticket_selezionato.tipo_violenza }}</div>
+                            <div class="data">{{ ticket_selezionato.data|date:"d/m/Y" }} alle {{ ticket_selezionato.orario }}</div>
+                        </div>
+                
+                        <div class="descrizione {{ticket_selezionato.stato}}">
+                            <h4>Descrizione ticket:</h4>
+                            <p>{{ ticket_selezionato.descrizione }} </p>
+                        </div>
+
+                        {%if ticket_selezionato.stato == "in_gestione" %}
+                        
+                            <div class="azioni">
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="ticket_id" value="{{ ticket_selezionato.id }}">
+                                    <button class="btn primario" type="submit" name="btn-azione" value="rispondi">Rispondi</button>
+                                    <button class="btn secondario" name="btn-azione" value="mostra_risposte">Mostra Risposte</button>
+                                    <!-- <button type="submit" name="btn_azione" value="chiudi">Chiudi</button> -->
+                                </form>
+                                <!-- {{mostra_form}} -->
+                            </div>
+                        {%elif ticket_selezionato.stato == "aperto"%}
+                             <div class="no-btn">Il ticket è in fase di elaborazione</div>
+                        {%elif ticket_selezionato.stato == "chiuso"%}
+                             <div class="no-btn">Il ticket è stato chiuso</div>
+                        
+                        {%endif%}
+                    {%endif%}
+                    
+                {% else %}
+                    <div class="placeholder">Seleziona un ticket per vedere i dettagli</div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+</html>

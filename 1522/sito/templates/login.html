@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <!--  -->
+
+    <div id="registrazione">
+        
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div>
+                <h1>ACCEDI COME OPERATORE</h1>
+            </div>
+            <input type="tel" placeholder="telefono" name="telefono" id="telefono" required>
+            <input type="password" placeholder="password" name="password" id="password" required>
+            
+            <button>accedi</button>
+        </form>
+        <!-- <form action="" method="GET">
+             <button name="mode" value="register">non hai ancora il tuo accont? registrati</button>
+        </form> -->
+
+    </div>
+</body>
+</html>
+

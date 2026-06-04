@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    {% load static %}
+
+    <!-- <link rel="stylesheet" href="{% static 'css/home.css' %}"> -->
+    <link rel="stylesheet" href="{% static 'css/area_operatore.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="/">1522</a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+           
+            <li class="operatore"><a href="#">OPERATORE</a></li>
+        </ul>
+    
+    </nav>
+    
+    
+    <div class="dashboard">
+        <div class="sidebar">
+            
+            <div class="aperti" onclick="window.location.href='?stato=aperto'">
+                <div class="num"> {{n_ticket_aperti}}</div>
+                <div class="label">Ticket aperti</div>
+            </div>
+
+            <div class="in_gestione" onclick="window.location.href='?stato=in_gestione'">
+                <div class="num">{{n_ticket_in_carico}}</div>
+                <div class="label">Ticket in gestione</div>
+            </div>
+            
+            <div class="chiusi" onclick="window.location.href='?stato=chiuso'">
+                <div class="num">{{n_ticket_chiusi}}</div>
+                <div class="label">Ticket chiusi</div>
+            </div>
+            <div class="tutti" onclick="window.location.href='?stato=tutti'">
+                <div class="num">{{n_tutti}}</div>
+                <div class="label">Tutti i ticket</div>
+            </div>
+
+            <div class="profilo">profilo</div>
+        </div>
+
+
+
+        <div class="visualizza">
+            <div class="filtri">
+                <form action="" method="GET">
+                    <select name="ordine">
+                        <option value="">Ordina per...</option>
+                        <option value="data_asc" {% if request.GET.ordine == 'data_asc' %}selected{% endif %}>Data più recente</option>
+                        <option value="data_desc" {% if request.GET.ordine == 'data_desc' %}selected{% endif %}>Data meno recente</option>
+                        <option value="urgenza_asc" {% if request.GET.ordine == 'urgenza_asc' %}selected{% endif %}>Urgenza più bassa</option>
+                        <option value="urgenza_desc" {% if request.GET.ordine == 'urgenza_desc' %}selected{% endif %}>Urgenza più alta</option>
+                    </select>
+
+                    {% if request.GET.stato %}
+                        <input type="hidden" name="stato" value="{{ request.GET.stato }}">
+                    {% endif %}
+
+                    <button type="submit">cerca</button>
+                </form>
+            </div>
+
+            {% for ticket in tickets %}
+                <div class="ticket {{ticket.stato}}">
+                    <!-- {{ticket.stato}} -->
+                    <div class="tipo">{{ticket.categoria}}</div>
+                    <div class="data">inviato il {{ticket.data|date:"d/m/Y"}} alle {{ticket.orario}}</div>
+                    <div class="descrizione"> <strong>oggetto</strong>: {{ticket.oggetto}}</div>
+                    <div class="descrizione messaggio"><strong>messaggio</strong>: {{ticket.messaggio}}</div>
+                    <div class="descrizione"><strong>telefono</strong>:  {{ticket.telefono}}</div>
+
+                    {%if ticket.stato == "aperto" %}
+                        <div class="azioni">
+                            <form action="" method="POST">
+                                {%csrf_token %}
+                                <input type="hidden" name="ticket_id" value="{{ticket.id}}">
+                                <button type="submit" name="btn_azione" value="accetta" class="btn-accetta">Accetta</button>
+                            </form>
+                        </div>
+
+                    {% elif ticket.stato == "in_gestione" %}
+                        <div class="azioni">
+                            <input type="checkbox" id="toggle-{{ticket.id}}" class="toggle"{% if ticket_aperto == ticket.id %}checked{% endif %}>
+                            
+                                <input type="hidden" name="ticket_id" value="{{ticket.id}}">
+                                {% if ticket_aperto == ticket.id %}
+                                    <label onclick="window.location.href='?stato=in_gestione&ticket_aperto='"
+                                           class="btn-rispondi ticket-header"
+                                           for="toggle-{{ticket.id}}">rispondi</label>
+                                {% endif %}
+
+                            <!-- <div class="ticket-risposta">
+                                <div class=" container-risposta-utente">
+                                    <h4>Risposta utente:</h4>
+                                    <p>{{ risposta_utente.risposta}} </p>
+                                </div>
+                                
+                                <form class="form-risposta" action="" method="POST">
+                                    {%csrf_token%}
+                                    <input type="hidden" name="ticket_id" value="{{ticket.id}}"">
+                                    <textarea name="risposta" id="" placeholder="Rispondi..."></textarea>
+                                    <button name="btn_azione" value="invia_risposta">invia risposta</button>
+                                </form>
+                            </div> -->
+                        </div>
+                            <form action="" method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="ticket_id" value="{{ticket.id}}">
+                                <button class="btn-chiudi" type="submit" name="btn_azione" value="chiudi">chiudi</button>
+                            </form>
+                            
+                    {% endif %}
+                </div>
+            {%endfor%}
+
+            <!-- <div class="ticket aperti">
+                <div class="tipo">Violenza Psicologica</div>
+                <div class="data">Inviato il 14/02/2026</div>
+                <div class="descrizione">Descrizione del ticket...</div>
+            </div>
+            <div class="ticket gestione">
+                <div class="tipo">Violenza Psicologica</div>
+                <div class="data">Inviato il 14/02/2026</div>
+                <div class="descrizione">Descrizione del ticket...</div>
+            </div>
+
+            <div class="ticket chiusi">
+                <div class="tipo">Violenza Psicologica</div>
+                <div class="data">Inviato il 14/02/2026</div>
+                <div class="descrizione">Descrizione del ticket...</div>
+            </div> -->
+        </div>
+    </div>
+</body>
+</html>

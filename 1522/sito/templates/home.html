@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1522</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body style="background-color: #f2eae0;" >
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="/">1522</a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <!-- <li><a href="{% url 'il_1522' %}">Il 1522</a></li>
+            <li><a href="#">Gestore 1522</a></li>
+            <li><a href="#">Mappa servizi di aiuto</a></li> -->
+            <li><a href="{% url 'invia_ticket' %}">Invia un ticket</a></li>
+            <li><a href="{% url 'login' %}" id="area_priv">AREA PRIVATA</a></li>
+        </ul>
+    </nav>
+
+
+   <section class="hero">
+    <div class="hero-number">1522</div>
+    <h1>Sei al sicuro.<br>Siamo qui per te.</h1>
+    <p>Il servizio antiviolenza e antistalking del Dipartimento per le Pari Opportunità. Puoi chiamare o scrivere: nessun giudizio, solo ascolto.</p>
+    <div class="hero-actions">
+        <a href="{% url 'invia_ticket' %}" class="btn-light">Invia una richiesta</a>
+        <a href="#servizi" class="btn-outline">Scopri i servizi</a>
+    </div>
+</section>
+
+
+<div class="banner">
+    🔴 <strong>Sei in pericolo immediato?</strong> Chiama il <strong>112</strong> o il <strong>1522</strong> adesso
+</div>
+
+<section id="servizi">
+    <div class="section">
+        <h2 class="section-title">I nostri servizi</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">📞</div>
+                <h3>Ascolto telefonico</h3>
+                <p>Operatrici specializzate disponibili 24 ore su 24 per ascolto, sostegno emotivo e orientamento verso i servizi del territorio.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>Chat e messaggi</h3>
+                <p>Non riesci a parlare? Puoi inviare una richiesta scritta. Risponderemo nel più breve tempo possibile.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🗺️</div>
+                <h3>Centri antiviolenza</h3>
+                <p>Ti aiutiamo a trovare il centro antiviolenza o la casa rifugio più vicina, coordinandoci con le strutture del tuo territorio.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <h3>Informazioni legali</h3>
+                <p>Ti informiamo sui tuoi diritti, sulle misure di protezione e sulle procedure per presentare una denuncia.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Multilingua</h3>
+                <p>Il servizio è disponibile in più lingue. Nessuna barriera deve impedirti di chiedere aiuto.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>Supporto ai familiari</h3>
+                <p>Sei un familiare o un amico? Anche tu puoi contattarci per capire come aiutare una persona in difficoltà.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- COME FUNZIONA -->
+<div class="section-alt" id="come-funziona">
+    <div class="section">
+        <h2 class="section-title">Come funziona</h2>
+        <p class="section-desc">Quattro semplici passi per ricevere supporto</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Contatta il servizio</h4>
+                <p>Chiama il 1522 o invia una richiesta scritta.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Parla con un'operatrice</h4>
+                <p>Vieni ascoltata senza giudizio da un professionista qualificato.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Valutiamo insieme</h4>
+                <p>Analizziamo la situazione e i possibili passi da fare.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h4>Orientamento</h4>
+                <p>Ti indirizziamo verso i servizi locali più adatti a te.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRIVACY -->
+<section id="privacy">
+    <div class="section">
+        <h2 class="section-title">La tua privacy è garantita</h2>
+        <p class="section-desc">Sappiamo che fare il primo passo richiede coraggio. Per questo garantiamo la massima riservatezza in ogni forma di contatto.</p>
+        <ul class="privacy-list">
+            <li>Puoi rimanere anonima: non sei obbligata a dire il tuo nome</li>
+            <li>Le conversazioni sono strettamente riservate</li>
+        </ul>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Fai il primo passo</h2>
+    <p>Siamo qui. Scrivi o chiama quando ti senti pronta.</p>
+    <a href="{% url 'invia_ticket' %}" class="btn-light">Invia una richiesta ora</a>
+</section>
+
+<footer>
+    <span>© 2024 – Numero 1522 · Dipartimento per le Pari Opportunità · Presidenza del Consiglio dei Ministri</span>
+    <div style="display:flex; gap:1.5rem;">
+        <a href="#">Privacy</a>
+        <a href="#">Accessibilità</a>
+        <a href="#">Note legali</a>
+    </div>
+</footer>
+
+
+</body>
+</html>
+
+
+

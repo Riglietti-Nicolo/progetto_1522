@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static%}
+    <link rel="stylesheet" href="{% static 'css/conferma_ticket.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+    </div>
+
+    <h1>Ticket inviato!</h1>
+    <p class="subtitle">
+      La tua richiesta è stata ricevuta.<br/>
+      Ti risponderemo il prima possibile via email.
+    </p>
+
+    <!-- Riepilogo -->
+    <div class="summary">
+      <div class="summary-row">
+        <span class="label">Numero ticket</span>
+        <span class="value">#{{id}}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Oggetto</span>
+        <span class="value">{{oggetto}}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Urgenza</span>
+        <span class="badge">{{urgenza}}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Data invio</span>
+        <span class="value">{{data}}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Telefono</span>
+        <span class="value">{{telefono}}</span>
+      </div>
+    </div>
+
+    <!-- Azioni -->
+    <a href="/" class="btn-secondary">Torna alla home</a>
+
+    <p class="footer-note">
+      Riceverai una conferma all'indirizzo email indicato.
+    </p>
+
+  </div>
+</body>
+</html>

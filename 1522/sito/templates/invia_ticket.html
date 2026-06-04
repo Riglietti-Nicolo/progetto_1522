@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invia una segnalazione – 1522</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/invia_ticket.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="/">1522</a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <!-- <li><a href="{% url 'il_1522' %}">Il 1522</a></li>
+            <li><a href="#">Gestore 1522</a></li>
+            <li><a href="#">Mappa servizi di aiuto</a></li> -->
+            <li><a href="{% url 'invia_ticket' %}">Invia un ticket</a></li>
+            <li><a href="{% url 'login' %}" id="area_priv">AREA PRIVATA</a></li>
+        </ul>
+    </nav>
+    <div class="content">
+        <div>
+            <h1>Invia una segnalazione</h1>
+        </div>
+
+        <!-- <div class="avviso_emergenza">
+            <p><b>⚠ Se sei in pericolo immediato</b>, chiama il <b>1522</b> (gratuito, attivo 24h/24)</p>
+        </div> -->
+
+        <form action="" method="POST">
+            {% csrf_token %}
+        
+            <div class="card">
+                <p class="card_titolo">1. I tuoi dati (facoltativi)</p>
+                <hr>
+                <div class="box_anonimo">
+                    <p><b>Vuoi rimanere anonima/o?</b> Puoi inviare la segnalazione senza lasciare i tuoi dati personali. Ti chiediamo solamente di inserire il <b>numero di telefono</b> per essere contattato</p>
+                </div>
+                <div class="nome">
+                    <div class="colonne">
+                        <label for="nome">NOME</label>
+                        <input type="text" id="nome" name="nome" placeholder="Il tuo nome">
+                    </div>
+                    <div class="colonne">
+                        <label for="cognome">COGNOME</label>
+                        <input type="text" id="cognome" name="cognome" placeholder="Il tuo cognome">
+                    </div>
+                </div>
+                <div class="contatti">
+                    <div class="colonne">
+                        <label for="email">EMAIL</label>
+                        <input type="email" id="email" name="email" placeholder="nome@esempio.it">
+                    </div>
+                    <div class="colonne">
+                        <label for="telefono">TELEFONO*</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+39..." required>
+                    </div>
+                </div>
+                <div class="dati">
+                    <div class="colonne">
+                        <label for="fascia_eta">FASCIA D'ETÀ</label>
+                        <select name="fascia_eta" id="fascia_eta">
+                            <option value="">Seleziona…</option>
+                            {%for value, label in eta%}
+                                <option value="{{value}}">{{label}}</option>
+                            {%endfor%}
+                        </select>
+                    </div>
+                    <div class="colonne">
+                        <label for="regione">REGIONE</label>
+                        <select name="regione" id="regione">
+                            <option value="">Seleziona…</option>
+                        
+                            {%for value, label in regioni%}
+                                <option value="{{value}}">{{label}}</option>
+                            {%endfor%}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="card">
+                <p class="card_titolo">2. Tipo di segnalazione</p>
+                <hr>
+            
+                <div class="colonne campo_singolo">
+                    <label for="categoria">CATEGORIA *</label>
+                    <select name="categoria" id="categoria" required>
+                        <option value="">— Seleziona una categoria —</option>
+                        {%for value, label in tipi_violenza%}
+                            <option value="{{value}}">{{label}}</option>
+                        {%endfor%}
+                    </select>
+                </div>
+            
+                <div class="gruppo_radio">
+                    <label class="label_gruppo">RELAZIONE CON LA PERSONA SEGNALATA</label>
+                    <div class="opzioni_griglia">
+                        <label class="radio_voce"><input type="radio" name="relazione" value="partner"> Partner / coniuge</label>
+                        <label class="radio_voce"><input type="radio" name="relazione" value="ex_partner"> Ex partner / ex coniuge</label>
+                        <label class="radio_voce"><input type="radio" name="relazione" value="familiare"> Familiare / convivente</label>
+                        <label class="radio_voce"><input type="radio" name="relazione" value="conoscente"> Conoscente / amico</label>
+                        <label class="radio_voce"><input type="radio" name="relazione" value="collega"> Collega / superiore</label>
+                        <label class="radio_voce"><input type="radio" name="relazione" value="sconosciuto"> Sconosciuto/a</label>
+                        <label class="radio_voce"><input type="radio" name="relazione" value="non_specificato"> Preferisco non specificare</label>
+                    </div>
+                </div>
+            
+                <div class="gruppo_radio">
+                    <label class="label_gruppo">LIVELLO DI URGENZA</label>
+                    <div class="opzioni_griglia">
+                        <label class="radio_voce"><input type="radio" name="urgenza" value="bassa"> 🟢 Bassa – informazioni generali</label>
+                        <label class="radio_voce"><input type="radio" name="urgenza" value="media"> 🟡 Media – ho bisogno di aiuto</label>
+                        <label class="radio_voce"><input type="radio" name="urgenza" value="alta"> 🔴 Alta – situazione di pericolo</label>
+                        <label class="radio_voce"><input type="radio" name="urgenza" value="terza_persona"> 👥 Segnalo per conto di altri</label>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="card">
+                <p class="card_titolo">3. Descrizione della situazione</p>
+                <hr>
+            
+                <div class="colonne campo_singolo">
+                    <label for="oggetto">OGGETTO *</label>
+                    <input type="text" id="oggetto" name="oggetto" placeholder="Es. Richiesta di supporto urgente" required>
+                </div>
+            
+                <!-- <div class="contatti">
+                    <div class="colonne">
+                        <label for="data_evento">DATA DELL'ULTIMO EPISODIO</label>
+                        <input type="date" id="data_evento" name="data_evento">
+                    </div>
+                    <div class="colonne">
+                        <label for="luogo">CITTÀ / LUOGO</label>
+                        <input type="text" id="luogo" name="luogo" placeholder="Es. Roma, zona Prati">
+                    </div>
+                </div> -->
+            
+                <div class="colonne campo_singolo">
+                    <label for="messaggio">MESSAGGIO *</label>
+                    <textarea id="messaggio" name="messaggio" rows="7"
+                        placeholder="Descrivi la situazione con quanti dettagli ti senti di condividere."
+                        required></textarea>
+                </div>
+            
+                <!-- <div class="box_privacy">
+                    <p> I tuoi dati sono trattati in conformità al <b>GDPR (Reg. UE 2016/679)</b> e non vengono ceduti a terzi.</p>
+                </div>
+            
+                <label class="radio_voce consenso">
+                    <input type="checkbox" name="privacy" required>
+                    Ho letto l'informativa sulla privacy e acconsento al trattamento dei miei dati. *
+                </label> -->
+            
+                <div class="area_invio">
+                    <button type="submit" class="btn_invia">Invia la segnalazione →</button>
+                    <!-- <p class="nota_invio">Riceverai un numero di ticket di conferma via email (se indicata).</p> -->
+                </div>
+            </div>
+        
+        </form>
+    </div>
+</body>
+</html>
